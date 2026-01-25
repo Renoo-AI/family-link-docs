@@ -1,43 +1,65 @@
 
-import { GoogleGenAI, Type } from "@google/genai";
-import { LibraryItem } from "../types";
+import { GoogleGenAI } from "@google/genai";
+import { LibraryItem, ChatMessage } from "../types";
 
-const getAI = () => new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
+// Fallback logic to prevent crash if key is missing during initialization
+const getAI = () => {
+  const apiKey = process.env.API_KEY;
+  if (!apiKey) {
+    console.warn("Neural Link Failed: API_KEY is missing from environment.");
+    return null;
+  }
+  return new GoogleGenAI({ apiKey });
+};
 
+// Provides a concise AI summary for a library item using gemini-3-flash-preview.
 export const summarizeItem = async (item: LibraryItem): Promise<string> => {
   const ai = getAI();
-  const prompt = `You are a helpful family assistant. Please provide a warm and concise summary (max 3 sentences) for a ${item.type} named "${item.name}". 
-  The description provided is: "${item.description}". 
-  If it's a family document, keep the tone friendly and helpful.`;
+  if (!ai) return "Neural link disconnected. Check API_KEY.";
+
+  const prompt = `You are a futuristic terminal AI. Provide a concise data summary (max 3 sentences) for a ${item.type} archive named "${item.name}". 
+  The metadata description is: "${item.description}". 
+  Tone: Technical, sharp, and helpful. Use words like 'Neural', 'Vault', 'Archive', 'Blueprints'.`;
 
   try {
     const response = await ai.models.generateContent({
       model: 'gemini-3-flash-preview',
       contents: prompt,
     });
-    return response.text || "Could not generate summary at this time.";
+    return response.text || "Data corruption: Empty summary.";
   } catch (error) {
-    console.error("Gemini Error:", error);
-    return "AI Summary is unavailable.";
+    console.error("Neural Error:", error);
+    return "Neural connection failed. Data summary unavailable.";
   }
 };
 
-export const chatAboutItem = async (item: LibraryItem, history: {role: 'user' | 'model', text: string}[], userMessage: string): Promise<string> => {
+/**
+ * Handles conversational queries about a library item.
+ * Uses the Gemini Chat API to maintain message history and system context.
+ */
+export const chatAboutItem = async (item: LibraryItem, history: ChatMessage[], userMessage: string): Promise<string> => {
   const ai = getAI();
-  const chat = ai.chats.create({
-    model: 'gemini-3-flash-preview',
-    config: {
-      systemInstruction: `You are an expert family assistant. You are helping a family discuss a ${item.type} in their library titled "${item.name}". 
-      Description: ${item.description}. 
-      Be supportive, helpful, and concise in your answers.`,
-    },
-  });
+  if (!ai) return "Neural link offline.";
 
   try {
+    // Initialize a chat session with the existing message history.
+    const chat = ai.chats.create({
+      model: 'gemini-3-flash-preview',
+      config: {
+        systemInstruction: `You are the VAULT AI assistant. 
+        Context: Document "${item.name}" (Description: ${item.description}).
+        Instructions: Be technical, supportive, and concise. Stay in character as a high-tech terminal AI.`,
+      },
+      history: history.map(msg => ({
+        role: msg.role,
+        parts: [{ text: msg.text }]
+      }))
+    });
+
     const response = await chat.sendMessage({ message: userMessage });
-    return response.text || "I'm sorry, I couldn't process that request.";
+    return response.text || "Transmission interrupted.";
   } catch (error) {
-    console.error("Chat Error:", error);
-    return "I'm having trouble connecting to my brain right now!";
+    console.error("Nexus Error:", error);
+    return "Signal interference detected. Unable to process neural query.";
   }
 };

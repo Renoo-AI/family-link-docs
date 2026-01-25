@@ -11,63 +11,53 @@ interface LibraryGridProps {
 export const LibraryGrid: React.FC<LibraryGridProps> = ({ items, onSelectItem, searchTerm }) => {
   if (items.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-32 text-center animate-in fade-in zoom-in duration-700">
-        <div className="w-20 h-20 bg-white rounded-3xl flex items-center justify-center text-slate-200 border border-slate-100 shadow-xl mb-6">
-          <i className="fa-solid fa-folder-open text-3xl"></i>
+      <div className="flex flex-col items-center justify-center py-24 text-center">
+        <div className="w-16 h-16 bg-gray-50 rounded-3xl flex items-center justify-center text-gray-300 mb-4">
+          <i className="fa-solid fa-folder-open text-2xl"></i>
         </div>
-        <p className="text-xl font-black text-[#1D1D1F]">Nothing found</p>
-        <p className="text-slate-400 font-medium mt-1">Try a different search term.</p>
+        <p className="text-gray-500 font-semibold">No documents found</p>
+        <p className="text-gray-400 text-sm mt-1">Try adjusting your search query</p>
       </div>
     );
   }
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 animate-in slide-in-from-bottom-8 duration-700">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
       {items.map((item, idx) => (
         <div 
           key={item.id}
           onClick={() => onSelectItem(item)}
-          className="group bg-white rounded-[2.2rem] border border-slate-200/50 shadow-sm hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.08)] hover:-translate-y-2 transition-all duration-500 cursor-pointer overflow-hidden flex flex-col relative"
-          style={{ transitionDelay: `${idx * 40}ms` }}
+          className="group card-shadow bg-white rounded-[2rem] border border-gray-100 p-6 flex flex-col gap-5 cursor-pointer animate-fade-up"
+          style={{ animationDelay: `${idx * 100}ms` }}
         >
-          {/* Visual Thumb */}
-          <div className="h-44 bg-[#F1F3F6] relative overflow-hidden flex items-center justify-center">
-            <div className="absolute inset-0 bg-gradient-to-tr from-[#5B48EE]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
-            
-            <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-rose-500 shadow-xl group-hover:scale-110 transition-transform duration-700 group-hover:-rotate-3">
+          {/* File Thumbnail Concept */}
+          <div className="h-44 bg-gray-50 rounded-2xl flex items-center justify-center relative overflow-hidden">
+            <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-sm border border-gray-50 text-brand-600">
               <i className="fa-solid fa-file-pdf text-3xl"></i>
             </div>
-
-            <div className="absolute bottom-4 left-6">
-               <span className="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400">PDF Document</span>
+            <div className="absolute top-4 right-4 bg-brand-100 text-brand-600 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">
+              {item.size}
             </div>
           </div>
 
-          {/* Details */}
-          <div className="p-7 pt-6 flex-1 flex flex-col">
-            <div className="flex items-center justify-between mb-4">
-               <span className="px-3 py-1 bg-indigo-50 text-[#5B48EE] rounded-full text-[10px] font-black uppercase tracking-widest">{item.size}</span>
-               <span className="text-[10px] font-bold text-slate-300">
-                 {new Date(item.dateAdded).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
-               </span>
-            </div>
-            
-            <h3 className="text-xl font-black text-[#1D1D1F] leading-tight mb-3 group-hover:text-[#5B48EE] transition-colors">
+          <div className="flex-1">
+            <h3 className="text-lg font-bold text-gray-900 group-hover:text-brand-600 transition-colors line-clamp-1">
               {item.name}
             </h3>
-            
-            <p className="text-slate-500 text-sm font-medium leading-relaxed line-clamp-2 flex-1 mb-6">
+            <p className="text-gray-500 text-sm font-medium mt-1 leading-relaxed line-clamp-2">
               {item.description}
             </p>
+          </div>
 
-            <div className="flex items-center gap-3 pt-5 border-t border-slate-50">
-              <div className="w-8 h-8 bg-gradient-to-tr from-[#5B48EE] to-indigo-400 rounded-lg flex items-center justify-center text-[11px] font-black text-white shadow-lg shadow-indigo-100">
+          <div className="flex items-center justify-between pt-5 border-t border-gray-50">
+            <div className="flex items-center gap-2">
+              <div className="w-7 h-7 bg-gray-100 rounded-full flex items-center justify-center text-[10px] font-bold text-gray-600">
                 {item.uploader[0]}
               </div>
-              <span className="text-xs font-bold text-[#1D1D1F]">{item.uploader}</span>
-              <div className="ml-auto w-8 h-8 rounded-full flex items-center justify-center bg-slate-50 text-slate-400 group-hover:bg-[#1D1D1F] group-hover:text-white transition-all">
-                <i className="fa-solid fa-chevron-right text-[10px]"></i>
-              </div>
+              <span className="text-xs font-semibold text-gray-500 tracking-tight">{item.uploader}</span>
+            </div>
+            <div className="text-gray-300 text-[10px] font-bold uppercase tracking-widest">
+              {new Date(item.dateAdded).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
             </div>
           </div>
         </div>

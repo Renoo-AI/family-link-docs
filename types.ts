@@ -1,5 +1,5 @@
 
-export type ItemType = 'PDF' | 'VIDEO';
+export type ItemType = 'PDF';
 
 export interface LibraryItem {
   id: string;
