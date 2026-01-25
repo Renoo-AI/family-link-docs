@@ -5,16 +5,14 @@ import { LibraryGrid } from './components/LibraryGrid';
 import { UploadModal } from './components/UploadModal';
 import { ViewerModal } from './components/ViewerModal';
 
-const STORAGE_KEY = 'family_haven_library_v1';
+const STORAGE_KEY = 'family_vault_v5';
 
 const App: React.FC = () => {
   const [items, setItems] = useState<LibraryItem[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [showUploadModal, setShowUploadModal] = useState(false);
   const [selectedItem, setSelectedItem] = useState<LibraryItem | null>(null);
-  const [activeFilter, setActiveFilter] = useState<'ALL' | 'PDF' | 'VIDEO'>('ALL');
 
-  // Load initial data
   useEffect(() => {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
@@ -24,50 +22,84 @@ const App: React.FC = () => {
         console.error("Failed to parse library data");
       }
     } else {
-      // Mock data for first time view
       const mockItems: LibraryItem[] = [
         {
-          id: 'vdocipher-1',
-          name: 'Family Special Message',
-          description: 'A special video shared with the family library.',
-          type: 'VIDEO',
-          fileUrl: 'https://player.vdocipher.com/v2/?otp=20160313versUSE32317LXIt4fSGeZeaPBq9Ww5nbk71EDFJmVS8iJwBAHlcmPBp&playbackInfo=eyJ2aWRlb0lkIjoiOGM2ODQ3NDE4MThiNGE2MDljN2VlMDAyMjE5MzA3OGYifQ%3D%3D',
-          uploader: 'Family Admin',
-          dateAdded: Date.now(),
-          size: 'Stream',
-          tags: ['Family', 'Special'],
-          aiSummary: 'A private family video message shared via secure streaming.'
-        },
-        {
-          id: '1',
-          name: 'Grandma\'s Birthday Video',
-          description: 'A beautiful collection of messages for her 80th birthday. Everyone was there!',
-          type: 'VIDEO',
-          fileUrl: 'https://www.w3schools.com/html/mov_bbb.mp4',
-          uploader: 'Alice',
-          dateAdded: Date.now() - 86400000 * 2,
-          size: '45.2 MB',
-          tags: ['Family', 'Celebration'],
-          aiSummary: 'A heartwarming celebration of Grandma\'s 80th birthday featuring video messages from family members.'
-        },
-        {
-          id: '2',
-          name: 'Home Renovation Plans 2024',
-          description: 'The architectural blueprints for the new kitchen and patio area.',
+          id: 'p-1',
+          name: '1.pdf',
+          description: 'Graphe de Montage et Gamme de Démontage - Core Course.',
           type: 'PDF',
-          fileUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
-          uploader: 'Bob',
-          dateAdded: Date.now() - 86400000 * 5,
-          size: '1.4 MB',
-          tags: ['House', 'Project'],
-          aiSummary: 'Technical architectural plans detailing the renovation of the kitchen and patio spaces.'
+          fileUrl: 'https://takiacademy.blob.core.windows.net/magazine-pdf-img/63152b5f1908d_cours-GRAPHE%20DE%20MONTAGE%20ET%20GAMME%20DE%20D%C3%89MONTAGE.pdf',
+          uploader: 'Youssef',
+          dateAdded: Date.now() - 1000,
+          size: '1.2 MB',
+          tags: ['Education'],
+          aiSummary: 'A detailed technical guide covering assembly graphs and dismantling sequences for complex systems.'
+        },
+        {
+          id: 'p-2',
+          name: '2.pdf',
+          description: 'Exercise Set 01 - Foundation Review.',
+          type: 'PDF',
+          fileUrl: 'https://takiacademy.blob.core.windows.net/magazine-pdf-img/63152c014e8c9_Exercice%2001.pdf',
+          uploader: 'Youssef',
+          dateAdded: Date.now() - 2000,
+          size: '0.8 MB',
+          tags: ['Exercise'],
+          aiSummary: 'The first set of problems focusing on basic principles and introductory concepts.'
+        },
+        {
+          id: 'p-3',
+          name: '3.pdf',
+          description: 'Exercise Set 02 - Intermediate Practice.',
+          type: 'PDF',
+          fileUrl: 'https://takiacademy.blob.core.windows.net/magazine-pdf-img/63152c6f57776_Exercice%2002.pdf',
+          uploader: 'Youssef',
+          dateAdded: Date.now() - 3000,
+          size: '0.9 MB',
+          tags: ['Exercise'],
+          aiSummary: 'Continued practice with a focus on intermediate-level problem solving and practical application.'
+        },
+        {
+          id: 'p-4',
+          name: '4.pdf',
+          description: 'Exercise Set 03 - Advanced Concepts.',
+          type: 'PDF',
+          fileUrl: 'https://takiacademy.blob.core.windows.net/magazine-pdf-img/63152cc3e9147_Exercice%2003.pdf',
+          uploader: 'Youssef',
+          dateAdded: Date.now() - 4000,
+          size: '1.1 MB',
+          tags: ['Exercise'],
+          aiSummary: 'Advanced exercise document challenging the user with complex scenarios and deeper theory.'
+        },
+        {
+          id: 'p-5',
+          name: '5.pdf',
+          description: 'Exercise Set 04 - Special Applications.',
+          type: 'PDF',
+          fileUrl: 'https://takiacademy.blob.core.windows.net/magazine-pdf-img/63152d387bd40_Exercice%2004.pdf',
+          uploader: 'Youssef',
+          dateAdded: Date.now() - 5000,
+          size: '0.7 MB',
+          tags: ['Exercise'],
+          aiSummary: 'Specific case studies and applications that require creative problem-solving techniques.'
+        },
+        {
+          id: 'p-6',
+          name: '6.pdf',
+          description: 'Exercise Set 05 - Comprehensive Review.',
+          type: 'PDF',
+          fileUrl: 'https://takiacademy.blob.core.windows.net/magazine-pdf-img/63152d8ba1e32_Exercice%2005.pdf',
+          uploader: 'Youssef',
+          dateAdded: Date.now() - 6000,
+          size: '1.3 MB',
+          tags: ['Exercise'],
+          aiSummary: 'A final comprehensive review set that covers all previously learned materials.'
         }
       ];
       setItems(mockItems);
     }
   }, []);
 
-  // Save to localStorage whenever items change
   useEffect(() => {
     if (items.length > 0) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
@@ -83,81 +115,67 @@ const App: React.FC = () => {
   };
 
   const filteredItems = items.filter(item => {
-    if (activeFilter === 'ALL') return true;
-    return item.type === activeFilter;
+    const term = searchTerm.toLowerCase();
+    return item.name.toLowerCase().includes(term) || item.description.toLowerCase().includes(term);
   });
 
   return (
-    <div className="min-h-screen flex flex-col">
-      {/* Navigation Header */}
-      <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-indigo-200">
-              <i className="fa-solid fa-house-chimney-heart text-xl"></i>
+    <div className="min-h-screen bg-[#F6F7F9] text-[#1D1D1F] selection:bg-[#5B48EE]/10 selection:text-[#5B48EE]">
+      {/* Modern Blurred Header */}
+      <header className="sticky top-0 z-40 bg-white/70 backdrop-blur-3xl border-b border-slate-200/40">
+        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-6">
+          <div className="flex items-center gap-4 shrink-0">
+            <div className="w-11 h-11 bg-gradient-to-br from-[#5B48EE] to-[#3A29B7] rounded-[1.2rem] flex items-center justify-center text-white shadow-[0_10px_20px_-5px_rgba(91,72,238,0.3)]">
+              <i className="fa-solid fa-vault text-lg"></i>
             </div>
-            <h1 className="text-xl font-bold text-slate-800 hidden sm:block">Family Haven</h1>
+            <div className="hidden xs:block">
+              <h1 className="text-xl font-black tracking-tighter text-[#1D1D1F]">VAULT</h1>
+              <div className="flex items-center gap-1.5 mt-0.5">
+                <span className="w-1.5 h-1.5 bg-indigo-500 rounded-full"></span>
+                <p className="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400">Encrypted Space</p>
+              </div>
+            </div>
           </div>
 
-          <div className="flex-1 max-w-xl mx-8 relative hidden md:block">
-            <i className="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+          <div className="flex-1 max-w-xl relative group">
+            <i className="fa-solid fa-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-[#5B48EE] transition-colors"></i>
             <input 
               type="text" 
-              placeholder="Search documents, videos, tags..." 
+              placeholder="Search your library..." 
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-12 pr-4 py-2.5 bg-slate-100 border-none rounded-2xl text-sm focus:ring-2 focus:ring-indigo-500/20 transition-all"
+              className="w-full pl-11 pr-4 py-2.5 sm:py-3 bg-white border border-slate-100 rounded-2xl text-sm font-semibold focus:ring-4 focus:ring-indigo-500/5 focus:border-[#5B48EE]/20 transition-all placeholder:text-slate-400"
             />
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="hidden sm:block">
             <button 
               onClick={() => setShowUploadModal(true)}
-              className="flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-2xl shadow-lg shadow-indigo-200 transition-all transform active:scale-95"
+              className="px-6 py-2.5 bg-[#1D1D1F] hover:bg-black text-white font-bold rounded-xl shadow-lg transition-all active:scale-95 flex items-center gap-2"
             >
-              <i className="fa-solid fa-plus"></i> <span className="hidden sm:inline">Add New</span>
+              <i className="fa-solid fa-arrow-up-from-bracket text-xs"></i>
+              <span>Upload</span>
             </button>
           </div>
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className="flex-1 max-w-7xl mx-auto w-full py-8 px-4">
-        {/* Mobile Search */}
-        <div className="md:hidden mb-6 relative">
-          <i className="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-          <input 
-            type="text" 
-            placeholder="Search library..." 
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-12 pr-4 py-3 bg-white border border-slate-200 rounded-2xl text-sm focus:ring-2 focus:ring-indigo-500/20"
-          />
+      {/* Hero Section */}
+      <main className="max-w-7xl mx-auto px-6 py-10 sm:py-14">
+        <div className="mb-12">
+          <h2 className="text-3xl sm:text-4xl font-black text-[#1D1D1F] tracking-tight">
+            Welcome back, <span className="text-[#5B48EE]">Youssef</span>
+          </h2>
+          <p className="text-slate-500 font-medium mt-2">Manage and analyze your family documents with AI.</p>
         </div>
 
-        {/* Filter Bar */}
-        <div className="flex items-center justify-between mb-8 overflow-x-auto pb-2 scrollbar-hide">
-          <div className="flex gap-2">
-            {(['ALL', 'PDF', 'VIDEO'] as const).map((filter) => (
-              <button
-                key={filter}
-                onClick={() => setActiveFilter(filter)}
-                className={`px-6 py-2 rounded-full text-sm font-bold whitespace-nowrap transition-all ${
-                  activeFilter === filter 
-                  ? 'bg-slate-800 text-white shadow-md' 
-                  : 'bg-white text-slate-500 border border-slate-200 hover:bg-slate-50'
-                }`}
-              >
-                {filter === 'ALL' ? 'Everything' : filter}
-              </button>
-            ))}
-          </div>
-          <p className="text-sm text-slate-400 hidden md:block">
-            {filteredItems.length} items in library
-          </p>
+        {/* Filters / Labels */}
+        <div className="flex items-center gap-3 mb-10 overflow-x-auto no-scrollbar pb-1">
+          <button className="px-5 py-2.5 bg-white border border-slate-200/60 rounded-xl text-xs font-black uppercase tracking-widest text-[#5B48EE] shadow-sm">All Docs</button>
+          <button className="px-5 py-2.5 opacity-40 text-xs font-black uppercase tracking-widest text-slate-400 cursor-not-allowed">Archives</button>
+          <button className="px-5 py-2.5 opacity-40 text-xs font-black uppercase tracking-widest text-slate-400 cursor-not-allowed">Trash</button>
         </div>
 
-        {/* Grid Display */}
         <LibraryGrid 
           items={filteredItems} 
           onSelectItem={setSelectedItem} 
@@ -165,7 +183,24 @@ const App: React.FC = () => {
         />
       </main>
 
-      {/* Modals */}
+      {/* Floating Bottom Nav for Mobile */}
+      <div className="fixed bottom-8 left-1/2 -translate-x-1/2 w-[calc(100%-48px)] max-w-sm z-50 sm:hidden">
+        <div className="bg-[#1D1D1F]/90 backdrop-blur-2xl h-16 rounded-[2rem] border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.3)] flex items-center justify-around px-4">
+          <button className="text-[#5B48EE] text-xl">
+            <i className="fa-solid fa-layer-group"></i>
+          </button>
+          <button 
+            onClick={() => setShowUploadModal(true)}
+            className="w-14 h-14 bg-[#5B48EE] rounded-2xl flex items-center justify-center text-white shadow-xl shadow-indigo-500/20 relative -top-6 transition-transform active:scale-90"
+          >
+            <i className="fa-solid fa-plus text-xl"></i>
+          </button>
+          <button onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})} className="text-white/40 text-xl">
+            <i className="fa-solid fa-arrow-up"></i>
+          </button>
+        </div>
+      </div>
+
       {showUploadModal && (
         <UploadModal 
           onClose={() => setShowUploadModal(false)} 
@@ -180,11 +215,6 @@ const App: React.FC = () => {
           onUpdateItem={handleUpdateItem}
         />
       )}
-
-      {/* Simple Footer */}
-      <footer className="py-10 text-center text-slate-400 text-sm border-t border-slate-100 mt-12">
-        <p>&copy; 2024 Family Haven Library &bull; Secured with AI &bull; Built for Memories</p>
-      </footer>
     </div>
   );
 };

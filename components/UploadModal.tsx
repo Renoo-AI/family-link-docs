@@ -10,25 +10,21 @@ interface UploadModalProps {
 export const UploadModal: React.FC<UploadModalProps> = ({ onClose, onAdd }) => {
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
-  const [type, setType] = useState<ItemType>('PDF');
-  const [uploader, setUploader] = useState('');
   const [file, setFile] = useState<File | null>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!file) return;
 
-    // In a real app, you'd upload the file and get a URL.
-    // For this prototype, we'll create a local blob URL.
     const fileUrl = URL.createObjectURL(file);
 
     const newItem: LibraryItem = {
       id: Math.random().toString(36).substr(2, 9),
       name: name || file.name,
-      description,
-      type,
+      description: description || "Vault Document",
+      type: 'PDF',
       fileUrl,
-      uploader: uploader || 'Anonymous Member',
+      uploader: 'Youssef',
       dateAdded: Date.now(),
       size: (file.size / (1024 * 1024)).toFixed(2) + ' MB',
       tags: [],
@@ -39,91 +35,70 @@ export const UploadModal: React.FC<UploadModalProps> = ({ onClose, onAdd }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden animate-in fade-in zoom-in duration-300">
-        <div className="px-8 py-6 border-b border-slate-100 flex justify-between items-center bg-indigo-50/50">
-          <h2 className="text-2xl font-bold text-indigo-900">Add to Library</h2>
-          <button onClick={onClose} className="text-slate-400 hover:text-slate-600">
-            <i className="fa-solid fa-xmark text-xl"></i>
+    <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-300">
+      <div className="bg-white w-full max-w-xl rounded-t-[2.5rem] sm:rounded-[2.5rem] shadow-2xl overflow-hidden animate-in slide-in-from-bottom duration-500">
+        <div className="p-8 border-b border-slate-100 flex items-center justify-between bg-[#F8F9FC]">
+          <div>
+            <h2 className="text-2xl font-black text-[#1D1D1F] tracking-tight">Upload Document</h2>
+            <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-1">Uploader: Youssef</p>
+          </div>
+          <button onClick={onClose} className="w-10 h-10 flex items-center justify-center bg-white border border-slate-200 rounded-xl text-slate-400 hover:text-slate-600 active:scale-95 transition-all">
+            <i className="fa-solid fa-xmark"></i>
           </button>
         </div>
         
-        <form onSubmit={handleSubmit} className="p-8 space-y-5">
-          <div>
-            <label className="block text-sm font-semibold text-slate-700 mb-2">Item Type</label>
-            <div className="grid grid-cols-2 gap-4">
-              <button
-                type="button"
-                onClick={() => setType('PDF')}
-                className={`flex items-center justify-center gap-2 p-3 rounded-xl border-2 transition-all ${
-                  type === 'PDF' ? 'border-indigo-500 bg-indigo-50 text-indigo-700' : 'border-slate-100 text-slate-500 hover:border-slate-200'
-                }`}
-              >
-                <i className="fa-solid fa-file-pdf"></i> PDF Document
-              </button>
-              <button
-                type="button"
-                onClick={() => setType('VIDEO')}
-                className={`flex items-center justify-center gap-2 p-3 rounded-xl border-2 transition-all ${
-                  type === 'VIDEO' ? 'border-indigo-500 bg-indigo-50 text-indigo-700' : 'border-slate-100 text-slate-500 hover:border-slate-200'
-                }`}
-              >
-                <i className="fa-solid fa-video"></i> Video
-              </button>
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-slate-700 mb-2">Select File</label>
-            <div className="relative">
+        <form onSubmit={handleSubmit} className="p-8 space-y-8">
+          <div className="space-y-4">
+            <div className="relative group">
               <input
                 type="file"
-                accept={type === 'PDF' ? '.pdf' : 'video/*'}
+                accept=".pdf"
                 onChange={(e) => setFile(e.target.files?.[0] || null)}
-                className="w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 cursor-pointer border border-slate-200 rounded-xl p-2"
+                className="hidden"
+                id="file-upload"
                 required
               />
+              <label 
+                htmlFor="file-upload" 
+                className="w-full flex flex-col items-center justify-center p-12 border-2 border-dashed border-slate-200 rounded-[2rem] hover:border-[#5B48EE] hover:bg-indigo-50/20 cursor-pointer transition-all text-center"
+              >
+                <div className="w-14 h-14 bg-white shadow-xl rounded-2xl flex items-center justify-center text-[#5B48EE] mb-4 border border-slate-50">
+                  <i className="fa-solid fa-file-arrow-up text-2xl"></i>
+                </div>
+                <p className="text-sm font-black text-[#1D1D1F]">{file ? file.name : 'Choose PDF Document'}</p>
+                <p className="text-xs text-slate-400 mt-1.5 font-medium">Drag and drop or tap to browse</p>
+              </label>
             </div>
-          </div>
 
-          <div>
-            <label className="block text-sm font-semibold text-slate-700 mb-2">Display Name</label>
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="e.g., Summer Trip 2024"
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-slate-700 mb-2">Description</label>
-            <textarea
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              placeholder="What is this about? Tell the family!"
-              rows={3}
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all resize-none"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-slate-700 mb-2">Your Name</label>
-            <input
-              type="text"
-              value={uploader}
-              onChange={(e) => setUploader(e.target.value)}
-              placeholder="Who is uploading this?"
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all"
-            />
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-2">File Identifier</label>
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="e.g. 1.pdf"
+                  className="w-full px-6 py-4 bg-[#F4F6F9] border-none rounded-2xl text-sm font-bold focus:ring-4 focus:ring-indigo-500/5 focus:bg-white transition-all"
+                />
+              </div>
+              <div className="space-y-2">
+                <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-2">Contextual Description</label>
+                <textarea
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                  placeholder="What is this document for?"
+                  rows={2}
+                  className="w-full px-6 py-4 bg-[#F4F6F9] border-none rounded-2xl text-sm font-bold focus:ring-4 focus:ring-indigo-500/5 focus:bg-white transition-all resize-none"
+                />
+              </div>
+            </div>
           </div>
 
           <button
             type="submit"
-            className="w-full py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-lg shadow-indigo-200 transition-all transform active:scale-95 mt-4"
+            className="w-full py-5 bg-[#5B48EE] hover:bg-[#4A39D1] text-white font-black text-sm uppercase tracking-[0.25em] rounded-2xl shadow-[0_15px_30px_rgba(91,72,238,0.25)] transition-all active:scale-[0.97]"
           >
-            Upload to Family Library
+            Add to Vault
           </button>
         </form>
       </div>
