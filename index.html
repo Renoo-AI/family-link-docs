@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>VAULT | Elegant Family Library</title>
+  <title>VAULT | Premium Family Library</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -12,35 +12,64 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
           },
           colors: {
             brand: {
-              50: '#f0f4ff',
-              100: '#e0e9fe',
-              500: '#3b82f6',
-              600: '#2563eb',
-              900: '#1e3a8a',
+              50: '#f0f7ff',
+              100: '#e0effe',
+              200: '#bae2fd',
+              300: '#7cc8fb',
+              400: '#38acf7',
+              500: '#0e90e9',
+              600: '#0273ca',
+              700: '#035ba3',
+              800: '#074e86',
+              900: '#0c416e',
+              950: '#082949',
             },
-            surface: '#FBFBFD',
+            slate: {
+              950: '#020617',
+            }
+          },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-10px)' },
+            }
           }
         }
       }
     }
   </script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg-light: #FBFBFD;
+      --bg-dark: #020617;
+    }
+
     body {
-      background-color: #FBFBFD;
+      background-color: var(--bg-light);
       color: #1D1D1F;
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: none;
       font-feature-settings: "cv02", "cv03", "cv04", "ss01";
+      transition: background-color 0.5s ease, color 0.5s ease;
     }
     
+    .dark body {
+      background-color: var(--bg-dark);
+      color: #F5F5F7;
+    }
+
     ::-webkit-scrollbar {
-      width: 8px;
+      width: 6px;
     }
     ::-webkit-scrollbar-track {
       background: transparent;
@@ -49,36 +78,90 @@
       background: #E5E7EB;
       border-radius: 10px;
     }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #334155;
+    }
 
     .glass {
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.7);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
     }
-
-    .card-shadow {
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
-      transition: box-shadow 0.3s ease, transform 0.3s ease;
+    .dark .glass {
+      background: rgba(15, 23, 42, 0.7);
     }
 
-    .card-shadow:hover {
-      box-shadow: 0 12px 48px rgba(0, 0, 0, 0.08);
-      transform: translateY(-2px);
+    .glass-card {
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .dark .glass-card {
+      background: rgba(30, 41, 59, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .premium-shadow {
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .premium-shadow:hover {
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.15);
+      transform: translateY(-4px);
+    }
+    .dark .premium-shadow {
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    .mesh-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .mesh-gradient {
+      position: absolute;
+      width: 140%;
+      height: 140%;
+      top: -20%;
+      left: -20%;
+      background-image:
+        radial-gradient(at 0% 0%, hsla(210,100%,95%,1) 0, transparent 50%),
+        radial-gradient(at 50% 0%, hsla(220,100%,95%,1) 0, transparent 50%),
+        radial-gradient(at 100% 0%, hsla(230,100%,95%,1) 0, transparent 50%),
+        radial-gradient(at 0% 50%, hsla(210,100%,90%,1) 0, transparent 50%),
+        radial-gradient(at 100% 50%, hsla(240,100%,95%,1) 0, transparent 50%),
+        radial-gradient(at 0% 100%, hsla(210,100%,95%,1) 0, transparent 50%),
+        radial-gradient(at 50% 100%, hsla(220,100%,95%,1) 0, transparent 50%),
+        radial-gradient(at 100% 100%, hsla(230,100%,95%,1) 0, transparent 50%);
+      filter: blur(80px);
+    }
+    .dark .mesh-gradient {
+      background-image:
+        radial-gradient(at 0% 0%, hsla(220,100%,10%,1) 0, transparent 50%),
+        radial-gradient(at 50% 0%, hsla(230,100%,15%,1) 0, transparent 50%),
+        radial-gradient(at 100% 0%, hsla(240,100%,10%,1) 0, transparent 50%),
+        radial-gradient(at 0% 50%, hsla(220,100%,12%,1) 0, transparent 50%),
+        radial-gradient(at 100% 50%, hsla(240,100%,15%,1) 0, transparent 50%),
+        radial-gradient(at 0% 100%, hsla(220,100%,10%,1) 0, transparent 50%),
+        radial-gradient(at 50% 100%, hsla(230,100%,15%,1) 0, transparent 50%),
+        radial-gradient(at 100% 100%, hsla(240,100%,10%,1) 0, transparent 50%);
     }
 
     @keyframes fade-up {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(20px); }
       to { opacity: 1; transform: translateY(0); }
     }
     
     .animate-fade-up {
-      animation: fade-up 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+      animation: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -94,7 +177,11 @@
 }
 </script>
 </head>
-<body class="selection:bg-brand-100 selection:text-brand-600">
+<body class="selection:bg-brand-500 selection:text-white">
+  <div class="mesh-bg">
+    <div class="mesh-gradient"></div>
+  </div>
   <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
 </body>
 </html>

@@ -12,7 +12,7 @@ const getAI = () => {
   return new GoogleGenAI({ apiKey });
 };
 
-// Provides a concise AI summary for a library item using gemini-3-flash-preview.
+// Provides a concise AI summary for a library item using gemini-1.5-flash.
 export const summarizeItem = async (item: LibraryItem): Promise<string> => {
   const ai = getAI();
   if (!ai) return "Neural link disconnected. Check API_KEY.";
@@ -22,11 +22,8 @@ export const summarizeItem = async (item: LibraryItem): Promise<string> => {
   Tone: Technical, sharp, and helpful. Use words like 'Neural', 'Vault', 'Archive', 'Blueprints'.`;
 
   try {
-    const response = await ai.models.generateContent({
-      model: 'gemini-3-flash-preview',
-      contents: prompt,
-    });
-    return response.text || "Data corruption: Empty summary.";
+    const response = await ai.getGenerativeModel({ model: "gemini-1.5-flash" }).generateContent(prompt);
+    return response.response.text() || "Data corruption: Empty summary.";
   } catch (error) {
     console.error("Neural Error:", error);
     return "Neural connection failed. Data summary unavailable.";
@@ -42,22 +39,22 @@ export const chatAboutItem = async (item: LibraryItem, history: ChatMessage[], u
   if (!ai) return "Neural link offline.";
 
   try {
-    // Initialize a chat session with the existing message history.
-    const chat = ai.chats.create({
-      model: 'gemini-3-flash-preview',
-      config: {
-        systemInstruction: `You are the VAULT AI assistant. 
-        Context: Document "${item.name}" (Description: ${item.description}).
-        Instructions: Be technical, supportive, and concise. Stay in character as a high-tech terminal AI.`,
-      },
+    const model = ai.getGenerativeModel({
+      model: "gemini-1.5-flash",
+      systemInstruction: `You are the VAULT AI assistant.
+      Context: Document "${item.name}" (Description: ${item.description}).
+      Instructions: Be technical, supportive, and concise. Stay in character as a high-tech terminal AI.`,
+    });
+
+    const chat = model.startChat({
       history: history.map(msg => ({
-        role: msg.role,
+        role: msg.role === 'model' ? 'model' : 'user',
         parts: [{ text: msg.text }]
       }))
     });
 
-    const response = await chat.sendMessage({ message: userMessage });
-    return response.text || "Transmission interrupted.";
+    const response = await chat.sendMessage(userMessage);
+    return response.response.text() || "Transmission interrupted.";
   } catch (error) {
     console.error("Nexus Error:", error);
     return "Signal interference detected. Unable to process neural query.";
