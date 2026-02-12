@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { ItemType, LibraryItem } from '../types';
+import { LibraryItem, ItemType } from '../types';
 
 interface UploadModalProps {
   onClose: () => void;
@@ -10,94 +10,86 @@ interface UploadModalProps {
 export const UploadModal: React.FC<UploadModalProps> = ({ onClose, onAdd }) => {
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
-  const [file, setFile] = useState<File | null>(null);
+  const [fileUrl, setFileUrl] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!file) return;
-
-    const fileUrl = URL.createObjectURL(file);
     const newItem: LibraryItem = {
       id: Math.random().toString(36).substr(2, 9),
-      name: name || file.name,
-      description: description || "Family shared content",
-      type: 'PDF',
-      fileUrl,
+      name: name || 'Untitled Document',
+      description: description || 'No description provided.',
+      type: 'PDF' as ItemType,
+      fileUrl: fileUrl || 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
       uploader: 'Youssef',
       dateAdded: Date.now(),
-      size: (file.size / (1024 * 1024)).toFixed(2) + ' MB',
-      tags: [],
+      size: '0.5 MB',
+      tags: ['New']
     };
-
     onAdd(newItem);
     onClose();
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/40 backdrop-blur-sm animate-in fade-in">
-      <div className="bg-white w-full max-w-lg rounded-t-[2.5rem] sm:rounded-[2.5rem] shadow-2xl overflow-hidden animate-fade-up">
-        <div className="px-8 py-6 border-b border-gray-100 flex items-center justify-between">
-          <div>
-            <h2 className="text-xl font-bold text-gray-900">Add to Library</h2>
-            <p className="text-xs text-gray-400 font-medium mt-0.5 uppercase tracking-widest">Host: Youssef</p>
-          </div>
-          <button onClick={onClose} className="w-9 h-9 flex items-center justify-center hover:bg-gray-50 rounded-full transition-colors">
-            <i className="fa-solid fa-xmark text-gray-400"></i>
-          </button>
-        </div>
-        
-        <form onSubmit={handleSubmit} className="p-8 space-y-6">
-          <div className="relative">
-            <input
-              type="file"
-              accept=".pdf"
-              onChange={(e) => setFile(e.target.files?.[0] || null)}
-              className="hidden"
-              id="file-upload"
-              required
-            />
-            <label 
-              htmlFor="file-upload" 
-              className="w-full flex flex-col items-center justify-center p-12 border-2 border-dashed border-gray-100 rounded-3xl hover:border-brand-500 hover:bg-brand-50 cursor-pointer transition-all text-center group"
-            >
-              <div className="w-14 h-14 bg-gray-50 rounded-2xl flex items-center justify-center text-gray-300 mb-4 group-hover:text-brand-500 transition-colors">
-                <i className="fa-solid fa-cloud-arrow-up text-2xl"></i>
-              </div>
-              <p className="text-sm font-bold text-gray-700">{file ? file.name : 'Select PDF File'}</p>
-              <p className="text-xs text-gray-400 mt-1">Maximum file size: 50MB</p>
-            </label>
+    <div className="fixed inset-0 z-[150] flex items-center justify-center p-6 animate-in fade-in duration-300">
+      <div className="absolute inset-0 bg-gray-900/60 dark:bg-black/80 backdrop-blur-xl" onClick={onClose}></div>
+
+      <div className="relative w-full max-w-xl bg-white dark:bg-slate-900 rounded-[3rem] shadow-2xl overflow-hidden border border-white/20 dark:border-white/5 animate-fade-up">
+        <div className="px-10 pt-12 pb-8">
+          <div className="flex items-center justify-between mb-10">
+            <div>
+              <h2 className="text-3xl font-black text-gray-900 dark:text-white tracking-tight">Add Archive</h2>
+              <p className="text-[10px] font-black tracking-[0.2em] text-brand-600 dark:text-brand-400 uppercase mt-2">Neural Database Entry</p>
+            </div>
+            <button onClick={onClose} className="w-12 h-12 flex items-center justify-center bg-gray-100 dark:bg-white/5 rounded-2xl hover:bg-gray-200 dark:hover:bg-white/10 transition-all">
+              <i className="fa-solid fa-xmark text-gray-500"></i>
+            </button>
           </div>
 
-          <div className="space-y-4">
-            <div className="space-y-1">
-              <label className="text-xs font-bold text-gray-400 ml-1">Document Title</label>
+          <form onSubmit={handleSubmit} className="space-y-8">
+            <div className="space-y-3">
+              <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500 ml-1">Document Identity</label>
               <input
                 type="text"
+                placeholder="e.g. Project blueprints..."
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Name of the document"
-                className="w-full px-5 py-3 bg-gray-50 border border-gray-100 rounded-xl text-sm font-medium focus:ring-4 focus:ring-brand-500/5 focus:bg-white focus:border-brand-500 transition-all"
+                className="w-full px-6 py-4 bg-gray-50 dark:bg-white/5 border border-transparent rounded-[1.5rem] text-sm font-bold focus:ring-4 focus:ring-brand-500/10 focus:bg-white dark:focus:bg-slate-800 focus:border-brand-500 transition-all dark:text-white"
+                required
               />
             </div>
-            <div className="space-y-1">
-              <label className="text-xs font-bold text-gray-400 ml-1">Description</label>
+
+            <div className="space-y-3">
+              <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500 ml-1">Archive Metadata</label>
               <textarea
+                placeholder="Technical description of the asset..."
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="Brief summary of the content..."
                 rows={3}
-                className="w-full px-5 py-3 bg-gray-50 border border-gray-100 rounded-xl text-sm font-medium focus:ring-4 focus:ring-brand-500/5 focus:bg-white focus:border-brand-500 transition-all resize-none"
+                className="w-full px-6 py-4 bg-gray-50 dark:bg-white/5 border border-transparent rounded-[1.5rem] text-sm font-bold focus:ring-4 focus:ring-brand-500/10 focus:bg-white dark:focus:bg-slate-800 focus:border-brand-500 transition-all dark:text-white resize-none"
               />
             </div>
-          </div>
 
-          <button
-            type="submit"
-            className="w-full py-4 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-2xl shadow-lg shadow-brand-500/20 active:scale-95 transition-all text-sm"
-          >
-            Upload to Vault
-          </button>
-        </form>
+            <div className="space-y-3">
+              <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500 ml-1">Data Source (URL)</label>
+              <input
+                type="url"
+                placeholder="https://archive.source/file.pdf"
+                value={fileUrl}
+                onChange={(e) => setFileUrl(e.target.value)}
+                className="w-full px-6 py-4 bg-gray-50 dark:bg-white/5 border border-transparent rounded-[1.5rem] text-sm font-bold focus:ring-4 focus:ring-brand-500/10 focus:bg-white dark:focus:bg-slate-800 focus:border-brand-500 transition-all dark:text-white"
+              />
+            </div>
+
+            <div className="pt-4 pb-4">
+              <button
+                type="submit"
+                className="w-full py-5 bg-gray-900 dark:bg-white text-white dark:text-black rounded-[1.5rem] text-sm font-black shadow-xl shadow-gray-900/10 dark:shadow-none hover:scale-[1.02] active:scale-95 transition-all"
+              >
+                Upload to Vault
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
   );

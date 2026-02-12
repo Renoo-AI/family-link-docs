@@ -11,52 +11,58 @@ interface LibraryGridProps {
 export const LibraryGrid: React.FC<LibraryGridProps> = ({ items, onSelectItem, searchTerm }) => {
   if (items.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-24 text-center">
-        <div className="w-16 h-16 bg-gray-50 rounded-3xl flex items-center justify-center text-gray-300 mb-4">
-          <i className="fa-solid fa-folder-open text-2xl"></i>
+      <div className="flex flex-col items-center justify-center py-32 text-center animate-fade-up">
+        <div className="w-24 h-24 bg-gray-100 dark:bg-white/5 rounded-[2.5rem] flex items-center justify-center text-gray-300 dark:text-gray-700 mb-8 rotate-12">
+          <i className="fa-solid fa-folder-open text-4xl"></i>
         </div>
-        <p className="text-gray-500 font-semibold">No documents found</p>
-        <p className="text-gray-400 text-sm mt-1">Try adjusting your search query</p>
+        <h3 className="text-xl font-black text-gray-900 dark:text-white uppercase tracking-widest">
+          {searchTerm ? 'No matching archives' : 'Vault is empty'}
+        </h3>
+        <p className="text-gray-400 dark:text-gray-500 text-sm mt-3 font-medium max-w-xs mx-auto">
+          {searchTerm ? `We couldn't find any documents matching "${searchTerm}" in the neural database.` : 'Initialize your library by uploading your first secure document.'}
+        </p>
       </div>
     );
   }
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-10">
       {items.map((item, idx) => (
         <div 
           key={item.id}
           onClick={() => onSelectItem(item)}
-          className="group card-shadow bg-white rounded-[2rem] border border-gray-100 p-6 flex flex-col gap-5 cursor-pointer animate-fade-up"
+          className="group premium-shadow glass-card rounded-[2.5rem] p-8 flex flex-col gap-6 cursor-pointer animate-fade-up relative overflow-hidden"
           style={{ animationDelay: `${idx * 100}ms` }}
         >
-          {/* File Thumbnail Concept */}
-          <div className="h-44 bg-gray-50 rounded-2xl flex items-center justify-center relative overflow-hidden">
-            <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-sm border border-gray-50 text-brand-600">
-              <i className="fa-solid fa-file-pdf text-3xl"></i>
+          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-brand-500/20 to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-700"></div>
+
+          {/* File Thumbnail */}
+          <div className="h-52 bg-gray-50/50 dark:bg-black/20 rounded-[2rem] flex items-center justify-center relative overflow-hidden group-hover:scale-[0.98] transition-transform duration-500">
+            <div className="w-20 h-20 bg-white dark:bg-slate-800 rounded-3xl flex items-center justify-center shadow-xl border border-gray-100 dark:border-white/5 text-brand-600 dark:text-brand-400 group-hover:rotate-12 transition-all duration-500">
+              <i className="fa-solid fa-file-pdf text-4xl"></i>
             </div>
-            <div className="absolute top-4 right-4 bg-brand-100 text-brand-600 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">
+            <div className="absolute top-5 right-5 glass border border-white/20 dark:border-white/5 px-3 py-1.5 rounded-xl text-[10px] font-black text-gray-500 dark:text-gray-400 uppercase tracking-widest">
               {item.size}
             </div>
           </div>
 
           <div className="flex-1">
-            <h3 className="text-lg font-bold text-gray-900 group-hover:text-brand-600 transition-colors line-clamp-1">
+            <h3 className="text-lg font-black text-gray-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors line-clamp-1 uppercase tracking-tight">
               {item.name}
             </h3>
-            <p className="text-gray-500 text-sm font-medium mt-1 leading-relaxed line-clamp-2">
+            <p className="text-gray-500 dark:text-gray-400 text-sm font-bold mt-2 leading-relaxed line-clamp-2">
               {item.description}
             </p>
           </div>
 
-          <div className="flex items-center justify-between pt-5 border-t border-gray-50">
-            <div className="flex items-center gap-2">
-              <div className="w-7 h-7 bg-gray-100 rounded-full flex items-center justify-center text-[10px] font-bold text-gray-600">
+          <div className="flex items-center justify-between pt-6 border-t border-gray-100/50 dark:border-white/5">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 bg-brand-50 dark:bg-brand-500/10 rounded-xl flex items-center justify-center text-[11px] font-black text-brand-600 dark:text-brand-400">
                 {item.uploader[0]}
               </div>
-              <span className="text-xs font-semibold text-gray-500 tracking-tight">{item.uploader}</span>
+              <span className="text-[11px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-[0.1em]">{item.uploader}</span>
             </div>
-            <div className="text-gray-300 text-[10px] font-bold uppercase tracking-widest">
+            <div className="text-[10px] font-black text-gray-300 dark:text-gray-600 uppercase tracking-widest">
               {new Date(item.dateAdded).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
             </div>
           </div>
